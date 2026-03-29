@@ -118,8 +118,10 @@ class InterviewManager:
         print(response)
         tech = self.get_current_stack()
         try:
-            json_str = re.search(r'```json\s+(.*?)\s+```', response, re.DOTALL)
+            cleaned_str = re.sub(r'^(.*)\s+```json', '', response, flags=re.DOTALL)
+            json_str = re.sub(r'```(.*)', '', cleaned_str, flags=re.DOTALL)
             eval_data = self.clean_json_string(json_str)
+            eval_data = json.loads(eval_data)
             current_score = eval_data['score']
             next_difficulty = eval_data['difficulty']
             
